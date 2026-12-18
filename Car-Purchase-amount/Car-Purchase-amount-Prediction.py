@@ -40,10 +40,10 @@ X_train , X_test ,y_train, y_test = train_test_split(X_scaled, y_scaled , test_s
 model = Sequential()
 
 ## creating the first layer with 25 neuron and using relu as an activation function
-model.add(Dense(25, input_dim = 5, activation = 'relu'))
+model.add(Dense(50, input_dim = 5, activation = 'relu'))
 
 ## creating the  second hidden layer with 25 neuron and using relu as an activation function
-model.add(Dense(25, activation = 'relu'))
+model.add(Dense(50, activation = 'relu'))
 
 ## creating the output layer with one neuron and linear activation function to generate a suitable output 
 model.add(Dense(1 , activation = 'linear'))
@@ -53,4 +53,9 @@ model.add(Dense(1 , activation = 'linear'))
 model.compile(optimizer= 'adam', loss = 'mean_squared_error')
 
 ## training the model  in 100 epochs  
-epoch_hist = model.fit(X_train, y_train, epochs = 100 , batch_size = 25 , verbose = 1, validation_split = 0.2)
+epoch_hist = model.fit(X_train, y_train, epochs = 50 , batch_size = 25 , verbose = 1, validation_split = 0.2)
+
+# testing the model on the testing set 
+y_predict = model.predict(X_test)
+
+print(np.concatenate((y_predict.reshape(len(y_predict), 1), y_test.reshape(len(y_test), 1)), 1))
