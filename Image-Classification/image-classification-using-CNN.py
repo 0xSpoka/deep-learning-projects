@@ -57,3 +57,7 @@ cnn_model.add(Dense(units = 512 , activation = 'relu'))
 
 ## creating the output layer 
 cnn_model.add(Dense(units = 10, activation = 'softmax'))
+
+# training the model 
+cnn_model.compile(loss = 'categorical_crossentropy', optimizer = keras.optimizers.RMSprop(learning_rate=0.001), metrics = ['accuracy'])
+history = cnn_model.fit(X_train , y_train , batch_size = 32 , epochs = 50 , shuffle = True )
