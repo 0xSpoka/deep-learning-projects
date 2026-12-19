@@ -61,3 +61,10 @@ cnn_model.add(Dense(units = 10, activation = 'softmax'))
 # training the model 
 cnn_model.compile(loss = 'categorical_crossentropy', optimizer = keras.optimizers.RMSprop(learning_rate=0.001), metrics = ['accuracy'])
 history = cnn_model.fit(X_train , y_train , batch_size = 32 , epochs = 50 , shuffle = True )
+
+# evaluating the model using the test data
+evaluation = cnn_model.evaluate (X_test , y_test)
+
+# predicting some classes of the testdata
+predicted_classes  = cnn_model.predict_classes(X_test)
+
