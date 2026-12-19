@@ -68,3 +68,12 @@ evaluation = cnn_model.evaluate (X_test , y_test)
 # predicting some classes of the testdata
 predicted_classes  = cnn_model.predict_classes(X_test)
 
+# saving the model
+import os 
+directory = os.path.join(os.getcwd(), 'saved_models')
+
+if not os.path.isdir(directory):
+    os.makedirs(directory)
+
+model_path = os.path.join(directory, 'keras_cifar10_trained_model.h5')
+cnn_model.save(model_path)
