@@ -7,6 +7,10 @@ from keras.datasets import cifar10
 
 import keras 
 
+from keras.models import Sequential 
+from keras.layers import Conv2D , MaxPooling2D , AveragePooling2D , Dense , Flatten , Dropout
+from keras.optimizers import Adam
+from keras.callbacks import TensorBoard
 
 # loading and splitting the dataset
 (X_train, y_train) , (X_test, y_test) = cifar10.load_data()
@@ -20,3 +24,36 @@ X_test = X_test.astype('float32')
 
 ## converting the target way to categorical values 
 y_train  = keras.utils.to_categorical(y_train, number_cat)
+y_test  = keras.utils.to_categorical(y_test, number_cat)
+
+## normalizing the data ( values between 0 and 1)
+X_train = X_train/255
+X_test = X_test/255     
+
+Input_shape = X_train.shape[1:]
+
+# building the model  
+
+cnn_model = Sequential()
+
+## creating the first conventional layer
+cnn_model.add(Conv2D(filters=32, kernel_size = (3,3), activation ='relu', input_shape = Input_shape))
+cnn_model.add(Conv2D(filters=32, kernel_size = (3,3), activation = 'relu'))
+cnn_model.add(MaxPooling2D(2,2))
+cnn_model.add(Dropout(0.3))
+
+## adding another conventional layer
+cnn_model.add(Conv2D(filters=64, kernel_size = (3,3), activation ='relu'))
+cnn_model.add(Conv2D(filters=64, kernel_size = (3,3), activation = 'relu'))
+cnn_model.add(MaxPooling2D(2,2))
+cnn_model.add(Dropout(0.2))
+
+## flattening the feature map
+cnn_model.add(Flatten())
+
+## adding some hidden layers
+cnn_model.add(Dense(units = 512 , activation = 'relu'))
+cnn_model.add(Dense(units = 512 , activation = 'relu'))
+
+## creating the output layer 
+cnn_model.add(Dense(units = 10, activation = 'softmax'))
