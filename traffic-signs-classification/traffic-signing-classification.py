@@ -44,10 +44,14 @@ cnn_model = Sequential()
 cnn_model.add(Conv2D(filters = 6, kernel_size= (5 ,5 ), activation = 'relu' , input_shape = (32 ,32, 1)))
 ## downsampling the images 
 cnn_model.add(AveragePooling2D())
+cnn_model.add(Dropout(0.3))
+
 
 ## building the first conventional layer and downsampling the images
 cnn_model.add(Conv2D(filters = 16, kernel_size= (5 ,5 ), activation = 'relu')) 
 cnn_model.add(AveragePooling2D())
+cnn_model.add(Dropout(0.3))
+
 
 ## flattening the image matrix to one-dimensional array
 cnn_model.add(Flatten())
